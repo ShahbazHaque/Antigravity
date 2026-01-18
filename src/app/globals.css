@@ -1,26 +1,89 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* KPMG Corporate Palette */
+    --kpmg-blue: #00338D;
+    --kpmg-medium-blue: #005EB8;
+    --kpmg-light-blue: #0091DA;
+    --kpmg-violet: #483698;
+    --kpmg-purple: #470A68;
+    --kpmg-light-purple: #6D2077;
+    --kpmg-dark-green: #009A44;
+    --kpmg-green: #00A3A1;
+    --kpmg-light-green: #43B02A;
+    --kpmg-yellow: #EAAA00;
+    --kpmg-orange: #F68D2E;
+    --kpmg-red: #BC204B;
+    --kpmg-pink: #C6007E;
+
+    /* UI Backgrounds & Text */
+    --background: #FFFFFF;
+    --foreground: #333333;
+
+    --card: #FFFFFF;
+    --card-foreground: #333333;
+
+    --popover: #FFFFFF;
+    --popover-foreground: #333333;
+
+    --primary: #00338D;
+    /* KPMG Blue */
+    --primary-foreground: #FFFFFF;
+
+    --secondary: #F2F2F2;
+    --secondary-foreground: #333333;
+
+    --muted: #F2F2F2;
+    --muted-foreground: #666666;
+
+    --accent: #EBF0F5;
+    /* Very light blue for hover states */
+    --accent-foreground: #00338D;
+
+    --destructive: #BC204B;
+    /* KPMG Red */
+    --destructive-foreground: #FFFFFF;
+
+    --border: #D9D9D9;
+    --input: #D9D9D9;
+    --ring: #00338D;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+}
+
+/* Corporate Utilities */
+@layer utilities {
+  .corporate-card {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    border-radius: 0px;
+  }
+
+  .corporate-button {
+    background-color: var(--kpmg-blue);
+    color: white;
+    border-radius: 0px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    transition: background-color 0.2s;
+  }
+
+  .corporate-button:hover {
+    background-color: var(--kpmg-medium-blue);
+  }
 }
